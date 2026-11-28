@@ -679,3 +679,10 @@ fieldset {
 .pulse {
   animation: pulse 1.6s ease-in-out infinite;
 }
+
+/* Aliases used by page stylesheets (resolve against the active theme). */
+:root {
+  --accent: var(--primary);
+  --bg-subtle: var(--surface-2);
+  --shadow-md: var(--shadow);
+}
