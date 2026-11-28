@@ -39,7 +39,10 @@
   var PREFIX = 'gymflow.v1.';
   var COLLECTIONS = ['members', 'plans', 'trainers', 'classes', 'bookings', 'checkins', 'invoices',
     'payments', 'products', 'sales', 'equipment', 'maintenance', 'staff', 'shifts', 'leads',
-    'ptSessions', 'notifications', 'activity', 'tasks'];
+    'ptSessions', 'notifications', 'activity', 'tasks',
+    'exercises', 'programs', 'programAssignments', 'measurements', 'goals',
+    'promoCodes', 'giftCards', 'lockers', 'guestPasses',
+    'templates', 'campaigns', 'waivers', 'signatures'];
 
   var DEFAULT_SETTINGS = {
     gymName: 'GymFlow Fitness',
@@ -271,7 +274,11 @@
     members: 'member', plans: 'plan', trainers: 'trainer', classes: 'class', bookings: 'booking',
     checkins: 'check-in', invoices: 'invoice', payments: 'payment', products: 'product', sales: 'sale',
     equipment: 'equipment', maintenance: 'maintenance record', staff: 'staff member', shifts: 'shift',
-    leads: 'lead', ptSessions: 'PT session', tasks: 'task'
+    leads: 'lead', ptSessions: 'PT session', tasks: 'task',
+    exercises: 'exercise', programs: 'program', programAssignments: 'program assignment',
+    measurements: 'measurement', goals: 'goal', promoCodes: 'promo code', giftCards: 'gift card',
+    lockers: 'locker', guestPasses: 'guest pass', templates: 'template', campaigns: 'campaign',
+    waivers: 'waiver', signatures: 'signature'
   };
 
   function log(action, entity, entityId, details) {
