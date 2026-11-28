@@ -424,7 +424,9 @@
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      panel.innerHTML = '';
+      var fresh = panel.cloneNode(false);
+      panel.parentNode.replaceChild(fresh, panel);
+      panel = fresh;
       var t = items.filter(function (x) { return x.id === id; })[0] || items[0];
       t.render(panel);
       if (onChange) onChange(id);

@@ -75,8 +75,8 @@
 
   function resolve() {
     var parsed = parseHash();
-    var el = document.getElementById('page');
-    if (!el) return;
+    var old = document.getElementById('page');
+    if (!old) return;
 
     if (typeof currentCleanup === 'function') {
       try { currentCleanup(); } catch (e) { console.error(e); }
@@ -87,9 +87,10 @@
     current = { path: parsed.path, params: m ? m.params : {}, query: parsed.query };
     beforeHooks.forEach(function (fn) { fn(current); });
 
-    el.innerHTML = '';
+    // Swap in a fresh container so listeners bound by the previous page never accumulate.
+    var el = old.cloneNode(false);
     el.className = 'page';
-    el.scrollTop = 0;
+    old.parentNode.replaceChild(el, old);
     window.scrollTo(0, 0);
 
     if (!m) {
