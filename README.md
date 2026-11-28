@@ -30,6 +30,11 @@ The first time it opens, the app loads **fictional demo data**. Emails use the r
 | Leads | Drag-and-drop pipeline, convert a lead to a member, funnel charts |
 | Tasks / Notifications | To-dos, a notification center and an activity log |
 | Reports | Revenue, membership, attendance, class, sales and trainer reports, each with CSV export |
+| Training | Exercise library, program builder and assignments, member measurements, goals and leaderboards |
+| Promotions | Promo codes with a validator, plus gift cards with redemption history |
+| Lockers / Guests | Locker grid with rentals, plus guest passes with waivers and conversion to leads |
+| Campaigns / Waivers | Email and SMS templates with audience building (simulated local outbox only), versioned waivers with a signature pad |
+| Help | Searchable guides, FAQ and keyboard shortcuts |
 | Settings | Gym profile, editable lists, light/dark theme, backup and restore |
 
 ## Keyboard shortcuts
