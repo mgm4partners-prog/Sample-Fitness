@@ -121,7 +121,9 @@
     var parsed = parseHash();
     var merged = Object.assign({}, parsed.query, query);
     var url = '#' + parsed.path + buildQuery(merged);
-    if (history.replaceState) history.replaceState(null, '', url);
+    try {
+      if (history.replaceState) history.replaceState(null, '', url);
+    } catch (e) { /* some file:// contexts reject replaceState; in-memory query still updates */ }
     current.query = merged;
     if (rerender) resolve();
   }
