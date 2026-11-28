@@ -1,0 +1,241 @@
+/* ==========================================================================
+   GymFlow - print.css  (media="print")
+   Hides application chrome and prints the current page content cleanly.
+   ========================================================================== */
+
+@page {
+  size: auto;
+  margin: 14mm 12mm;
+}
+
+:root,
+:root[data-theme="dark"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #f1f5f9;
+  --text: #000000;
+  --text-2: #1f2937;
+  --text-muted: #4b5563;
+  --text-faint: #6b7280;
+  --border: #d1d5db;
+  --border-strong: #9ca3af;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #fff !important;
+  color: #000 !important;
+  font-size: 11pt;
+}
+
+/* chrome */
+.sidebar,
+.topbar,
+.scrim,
+.toasts,
+.skip-link,
+.notif-panel,
+.dropdown-menu,
+.search-results,
+.page-actions,
+.table-toolbar,
+.pager,
+.icon-btn,
+.btn,
+.tabs,
+.segmented,
+.no-print,
+noscript {
+  display: none !important;
+}
+
+.app,
+.main {
+  display: block !important;
+  margin: 0 !important;
+}
+
+.page {
+  max-width: none !important;
+  padding: 0 !important;
+  animation: none !important;
+}
+
+.page-header {
+  margin-bottom: 10pt;
+  padding-bottom: 6pt;
+  border-bottom: 1px solid #000;
+}
+
+.page-title {
+  font-size: 18pt;
+}
+
+a {
+  color: #000 !important;
+  text-decoration: none !important;
+}
+
+/* surfaces */
+.card,
+.stat-card,
+.data-table-wrap {
+  border: 1px solid #d1d5db !important;
+  box-shadow: none !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.card-header,
+.card-footer,
+.modal-footer {
+  background: none !important;
+}
+
+.stat-grid,
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+.grid-2,
+.grid-main-side,
+.grid-side-main {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+/* tables: always print as real tables, even on narrow paper */
+.data-table thead {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  clip: auto !important;
+  display: table-header-group !important;
+}
+
+.data-table {
+  display: table !important;
+  font-size: 9.5pt;
+}
+
+.data-table tbody {
+  display: table-row-group !important;
+}
+
+.data-table tr {
+  display: table-row !important;
+  padding: 0 !important;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.data-table th,
+.data-table td {
+  display: table-cell !important;
+  width: auto !important;
+  padding: 4pt 6pt !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  text-align: left;
+}
+
+.data-table td::before {
+  content: none !important;
+}
+
+.data-table th {
+  position: static !important;
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+.data-table .align-right {
+  text-align: right !important;
+}
+
+.table-scroll {
+  overflow: visible !important;
+}
+
+.table-footer {
+  border-top: 0 !important;
+  font-size: 9pt;
+}
+
+/* badges keep a readable outline */
+.badge {
+  border: 1px solid currentColor;
+  background: none !important;
+}
+
+.avatar {
+  border: 1px solid #9ca3af;
+}
+
+.chart-tip {
+  display: none !important;
+}
+
+.progress {
+  border: 1px solid #9ca3af;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.chart,
+.heatmap,
+.hm-cell,
+.progress-bar,
+.color-dot,
+.legend-row i,
+.legend-item i {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* modal printing: when a modal is open, print just its content */
+body:has(.modal-backdrop.show) .app {
+  display: none !important;
+}
+
+.modal-backdrop {
+  position: static !important;
+  padding: 0 !important;
+  background: none !important;
+  overflow: visible !important;
+}
+
+.modal {
+  max-width: none !important;
+  max-height: none !important;
+  border: 0 !important;
+  transform: none !important;
+}
+
+.modal-header .icon-btn,
+.modal-footer {
+  display: none !important;
+}
+
+.modal-body {
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+.print-only {
+  display: block !important;
+}
+
+h1, h2, h3, h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
